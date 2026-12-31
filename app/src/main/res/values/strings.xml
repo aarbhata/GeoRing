@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">GeoRing</string>
+    <string name="widget_name">GeoRing Control</string>
+    <string name="widget_description">Live zone, ringer mode, and one-tap Pause, Switch Vibration, and Reset controls.</string>
+</resources>

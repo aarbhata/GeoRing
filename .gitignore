@@ -1,0 +1,30 @@
+# Signing keystores & secrets — NEVER commit these to GitHub
+*.jks
+*.keystore
+*.p12
+keystore.properties
+signing.properties
+local.properties
+
+# Gradle & Build outputs
+.gradle/
+build/
+app/build/
+captures/
+*.apk
+*.aab
+*.ap_
+*.dex
+
+# Android Studio / IntelliJ IDE files
+.idea/
+*.iml
+.navigation/
+.cxx/
+.externalNativeBuild/
+
+# OS & misc files
+.DS_Store
+Thumbs.db
+*.log
+app/release/

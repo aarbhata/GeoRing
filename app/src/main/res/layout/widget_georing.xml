@@ -1,0 +1,302 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/widget_bg_red"
+    android:orientation="vertical"
+    android:paddingLeft="13dp"
+    android:paddingTop="11dp"
+    android:paddingRight="13dp"
+    android:paddingBottom="11dp">
+
+    <!-- Top App-Style Header: Circular Bell-Pin Badge + GeoRing | LIVE/PAUSED Pill -->
+    <LinearLayout
+        android:id="@+id/widget_header_row"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <FrameLayout
+            android:layout_width="26dp"
+            android:layout_height="26dp"
+            android:background="@drawable/widget_logo_badge_bg"
+            android:padding="3dp">
+
+            <ImageView
+                android:id="@+id/widget_logo"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:contentDescription="@string/app_name"
+                android:scaleType="fitCenter"
+                android:src="@drawable/georinger_logo_red" />
+        </FrameLayout>
+
+        <TextView
+            android:id="@+id/widget_brand"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:fontFamily="sans-serif-medium"
+            android:includeFontPadding="false"
+            android:letterSpacing="0.02"
+            android:text="@string/app_name"
+            android:textColor="#FFFFFFFF"
+            android:textSize="14sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="1dp"
+            android:layout_weight="1" />
+
+        <TextView
+            android:id="@+id/widget_status_pill"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@drawable/widget_pill_accent_red"
+            android:fontFamily="monospace"
+            android:includeFontPadding="false"
+            android:paddingLeft="9dp"
+            android:paddingTop="4dp"
+            android:paddingRight="9dp"
+            android:paddingBottom="4dp"
+            android:text="• LIVE"
+            android:textColor="#FFFFFFFF"
+            android:textSize="9.5sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <!-- Middle Hero Card (Mirrors App Home Hero Card: Zone + Distance | Circular Mode Emblem) -->
+    <LinearLayout
+        android:id="@+id/widget_zone_strip"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="8dp"
+        android:layout_weight="1"
+        android:background="@drawable/widget_zone_strip_bg"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingLeft="12dp"
+        android:paddingTop="8dp"
+        android:paddingRight="11dp"
+        android:paddingBottom="8dp">
+
+        <!-- Left Info Column: Zone Name, Distance from Reference, Status -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="10dp"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/widget_zone_name"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:fontFamily="sans-serif-medium"
+                android:includeFontPadding="false"
+                android:maxLines="1"
+                android:text="Outside All Zones"
+                android:textColor="#FFFFFFFF"
+                android:textSize="14.5sp"
+                android:textStyle="bold" />
+
+            <!-- Distance from Reference Location Row -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <ImageView
+                    android:id="@+id/widget_zone_pin"
+                    android:layout_width="12dp"
+                    android:layout_height="12dp"
+                    android:contentDescription="Distance"
+                    android:src="@drawable/ic_widget_pin" />
+
+                <TextView
+                    android:id="@+id/widget_distance_text"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="4dp"
+                    android:ellipsize="end"
+                    android:fontFamily="monospace"
+                    android:includeFontPadding="false"
+                    android:maxLines="1"
+                    android:text="Distance: --"
+                    android:textColor="#FFE5E9F2"
+                    android:textSize="10.5sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/widget_zone_sub"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="3dp"
+                android:ellipsize="end"
+                android:fontFamily="sans-serif"
+                android:includeFontPadding="false"
+                android:maxLines="1"
+                android:text="Monitoring active"
+                android:textColor="#FF9DA4B4"
+                android:textSize="10sp" />
+        </LinearLayout>
+
+        <!-- Right Hero Mode Emblem (Mirrors Home Hero Circular Badge) -->
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center_horizontal"
+            android:orientation="vertical">
+
+            <FrameLayout
+                android:id="@+id/widget_mode_circle"
+                android:layout_width="38dp"
+                android:layout_height="38dp"
+                android:background="@drawable/widget_circle_accent_red"
+                android:padding="9dp">
+
+                <ImageView
+                    android:id="@+id/widget_mode_icon"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:contentDescription="Active ringer mode"
+                    android:scaleType="fitCenter"
+                    android:src="@drawable/ic_widget_ring" />
+            </FrameLayout>
+
+            <TextView
+                android:id="@+id/widget_mode_label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="3dp"
+                android:fontFamily="monospace"
+                android:includeFontPadding="false"
+                android:text="RING"
+                android:textColor="#FFE2E6F0"
+                android:textSize="8.5sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Bottom Pill Control Dock: Pause/Resume | Vib On/Off | Reset -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <!-- Action 1: Pause / Resume (Pure Pause/Resume, no auto-snooze) -->
+        <LinearLayout
+            android:id="@+id/widget_btn_pause"
+            android:layout_width="0dp"
+            android:layout_height="36dp"
+            android:layout_weight="0.88"
+            android:background="@drawable/widget_btn_idle_bg"
+            android:gravity="center"
+            android:orientation="horizontal"
+            android:paddingLeft="5dp"
+            android:paddingRight="5dp">
+
+            <ImageView
+                android:id="@+id/widget_btn_pause_icon"
+                android:layout_width="13dp"
+                android:layout_height="13dp"
+                android:contentDescription="Pause or Resume"
+                android:src="@drawable/ic_widget_pause" />
+
+            <TextView
+                android:id="@+id/widget_btn_pause_label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="4dp"
+                android:ellipsize="end"
+                android:fontFamily="sans-serif-medium"
+                android:includeFontPadding="false"
+                android:maxLines="1"
+                android:text="Pause"
+                android:textColor="#FFFFFFFF"
+                android:textSize="10sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <!-- Action 2: Mode Switch Vibration Toggle -->
+        <LinearLayout
+            android:id="@+id/widget_btn_vibrate"
+            android:layout_width="0dp"
+            android:layout_height="36dp"
+            android:layout_marginStart="6dp"
+            android:layout_weight="1.52"
+            android:background="@drawable/widget_btn_tinted_red"
+            android:gravity="center"
+            android:orientation="horizontal"
+            android:paddingLeft="6dp"
+            android:paddingRight="6dp">
+
+            <ImageView
+                android:id="@+id/widget_btn_vibrate_icon"
+                android:layout_width="13.5dp"
+                android:layout_height="13.5dp"
+                android:contentDescription="Mode Switch Vibration"
+                android:src="@drawable/ic_widget_vibrate" />
+
+            <TextView
+                android:id="@+id/widget_btn_vibrate_label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="5dp"
+                android:ellipsize="end"
+                android:fontFamily="sans-serif-medium"
+                android:gravity="center"
+                android:includeFontPadding="false"
+                android:lineSpacingMultiplier="0.92"
+                android:maxLines="2"
+                android:text="Mode Switch Vibration"
+                android:textColor="#FFFFFFFF"
+                android:textSize="9sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <!-- Action 3: Reset (Clears pause/snooze + fresh GPS re-sync) -->
+        <LinearLayout
+            android:id="@+id/widget_btn_reset"
+            android:layout_width="0dp"
+            android:layout_height="36dp"
+            android:layout_marginStart="6dp"
+            android:layout_weight="0.84"
+            android:background="@drawable/widget_btn_idle_bg"
+            android:gravity="center"
+            android:orientation="horizontal"
+            android:paddingLeft="5dp"
+            android:paddingRight="5dp">
+
+            <ImageView
+                android:id="@+id/widget_btn_reset_icon"
+                android:layout_width="13dp"
+                android:layout_height="13dp"
+                android:contentDescription="Reset"
+                android:src="@drawable/ic_widget_reset" />
+
+            <TextView
+                android:id="@+id/widget_btn_reset_label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="4dp"
+                android:ellipsize="end"
+                android:fontFamily="sans-serif-medium"
+                android:includeFontPadding="false"
+                android:maxLines="1"
+                android:text="Reset"
+                android:textColor="#FFFFFFFF"
+                android:textSize="10sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>
