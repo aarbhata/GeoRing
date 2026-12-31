@@ -1074,7 +1074,8 @@ fun GeoRingerBottomBar(
     val context = LocalContext.current
     val store = remember { GeoRingerStore.getInstance(context) }
     val storeConfig by store.config.collectAsState()
-    val vibrateOnModeSwitch = storeConfig.vibrateOnModeSwitch
+    val hasVibrationMotor = remember { RingerModeController(context).hasVibrationMotor() }
+    val vibrateOnModeSwitch = storeConfig.vibrateOnModeSwitch && hasVibrationMotor
     val onToggleVibrateOnSwitch: (Boolean) -> Unit = { enabled ->
         store.update { it.copy(vibrateOnModeSwitch = enabled) }
         if (enabled) {
@@ -1193,7 +1194,7 @@ fun GeoRingerBottomBar(
                     menuExpanded = false
                     onSelectHome()
                 },
-                modifier = Modifier.weight(1f)
+                modifier = Modifier.weight(0.95f)
             )
             BottomBarTabButton(
                 label = "Activity",
@@ -1203,14 +1204,14 @@ fun GeoRingerBottomBar(
                     menuExpanded = false
                     onSelectActivity()
                 },
-                modifier = Modifier.weight(1f)
+                modifier = Modifier.weight(1.25f)
             )
             BottomBarTabButton(
                 label = "Menu",
                 icon = Icons.Rounded.Menu,
                 selected = isMenuSectionSelected || menuExpanded,
                 onClick = { menuExpanded = !menuExpanded },
-                modifier = Modifier.weight(1f)
+                modifier = Modifier.weight(0.95f)
             )
         }
     }
@@ -1367,7 +1368,7 @@ fun GeoRingerBottomBar(
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .clip(RoundedCornerShape(18.dp))
-                                .clickable { onToggleVibrateOnSwitch(!vibrateOnModeSwitch) }
+                                .clickable(enabled = hasVibrationMotor) { onToggleVibrateOnSwitch(!vibrateOnModeSwitch) }
                         ) {
                             Row(
                                 modifier = Modifier
@@ -1410,7 +1411,7 @@ fun GeoRingerBottomBar(
                                         color = Color.White
                                     )
                                     Text(
-                                        text = "Triple-buzz when mode changes",
+                                        text = if (hasVibrationMotor) "Triple-buzz when mode changes" else "Unavailable — no vibration motor",
                                         style = MaterialTheme.typography.bodySmall,
                                         color = Color(0xFFD0D4DE),
                                         maxLines = 1,
@@ -1420,6 +1421,7 @@ fun GeoRingerBottomBar(
 
                                 Switch(
                                     checked = vibrateOnModeSwitch,
+                                    enabled = hasVibrationMotor,
                                     onCheckedChange = onToggleVibrateOnSwitch,
                                     colors = SwitchDefaults.colors(
                                         checkedThumbColor = activeTheme.onAccentColor,
@@ -1939,10 +1941,11 @@ private fun BottomBarTabButton(
             .clip(RoundedCornerShape(50))
             .clickable { onClick() }
     ) {
+        var tabFontSize by remember(label) { mutableStateOf(11.sp) }
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(vertical = 11.dp, horizontal = 10.dp),
+                .padding(vertical = 11.dp, horizontal = 6.dp),
             horizontalArrangement = Arrangement.Center,
             verticalAlignment = Alignment.CenterVertically
         ) {
@@ -1950,17 +1953,23 @@ private fun BottomBarTabButton(
                 imageVector = icon,
                 contentDescription = label,
                 tint = if (selected) MaterialTheme.colorScheme.onSecondary else MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.size(17.dp)
+                modifier = Modifier.size(16.dp)
             )
-            Spacer(Modifier.width(6.dp))
+            Spacer(Modifier.width(5.dp))
             Text(
                 text = label.uppercase(),
                 fontFamily = FontFamily.Monospace,
-                fontSize = 11.sp,
+                fontSize = tabFontSize,
                 fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
-                letterSpacing = 0.9.sp,
+                letterSpacing = 0.45.sp,
                 color = if (selected) MaterialTheme.colorScheme.onSecondary else MaterialTheme.colorScheme.onSurfaceVariant,
-                maxLines = 1
+                maxLines = 1,
+                softWrap = false,
+                onTextLayout = { result ->
+                    if (result.hasVisualOverflow && tabFontSize.value > 8.5f) {
+                        tabFontSize = (tabFontSize.value - 0.5f).sp
+                    }
+                }
             )
         }
     }

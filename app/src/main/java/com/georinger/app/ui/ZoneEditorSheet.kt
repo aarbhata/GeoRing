@@ -85,6 +85,7 @@ import kotlin.math.roundToInt
 fun ZoneEditorSheet(
     initialZone: GeoZone?,
     hasFineLocation: Boolean,
+    hasVibrationMotor: Boolean = true,
     onDismiss: () -> Unit,
     onSave: (GeoZone) -> Unit,
     onDelete: ((String) -> Unit)? = null
@@ -96,7 +97,13 @@ fun ZoneEditorSheet(
     val isNew = initialZone == null
     var name by remember { mutableStateOf(initialZone?.name ?: "") }
     var iconType by remember { mutableStateOf(initialZone?.iconType ?: ZoneIconType.PIN) }
-    var targetMode by remember { mutableStateOf(initialZone?.targetMode ?: TargetRingerMode.VIBRATE) }
+    val initialModeResolved = when {
+        initialZone?.targetMode == TargetRingerMode.VIBRATE && !hasVibrationMotor -> TargetRingerMode.SILENT
+        initialZone != null -> initialZone.targetMode
+        hasVibrationMotor -> TargetRingerMode.VIBRATE
+        else -> TargetRingerMode.SILENT
+    }
+    var targetMode by remember { mutableStateOf(initialModeResolved) }
     var lat by remember { mutableStateOf(initialZone?.latitude) }
     var lng by remember { mutableStateOf(initialZone?.longitude) }
     var coordsInput by remember {
@@ -419,10 +426,12 @@ fun ZoneEditorSheet(
                     TargetRingerMode.SILENT,
                     TargetRingerMode.RING
                 ).forEach { mode ->
+                    val modeSupported = mode != TargetRingerMode.VIBRATE || hasVibrationMotor
                     FilterChip(
-                        selected = targetMode == mode,
-                        onClick = { targetMode = mode },
-                        label = { Text(mode.label) },
+                        selected = targetMode == mode && modeSupported,
+                        enabled = modeSupported,
+                        onClick = { if (modeSupported) targetMode = mode },
+                        label = { Text(mode.label, maxLines = 1) },
                         leadingIcon = {
                             Icon(
                                 imageVector = modeIconVector(mode),
@@ -432,6 +441,33 @@ fun ZoneEditorSheet(
                         },
                         modifier = Modifier.weight(1f)
                     )
+                }
+            }
+            if (!hasVibrationMotor) {
+                Surface(
+                    shape = RoundedCornerShape(12.dp),
+                    color = Color(0xFF231D12),
+                    border = BorderStroke(1.dp, Color(0xFFF59E0B).copy(alpha = 0.45f)),
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Row(
+                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 9.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        Icon(
+                            imageVector = Icons.Rounded.Warning,
+                            contentDescription = null,
+                            tint = Color(0xFFF59E0B),
+                            modifier = Modifier.size(16.dp)
+                        )
+                        Text(
+                            text = "Vibration mode is not available on this device (no vibration motor detected). Silent and Ring modes work normally.",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = Color(0xFFFDE68A),
+                            lineHeight = 16.sp
+                        )
+                    }
                 }
             }
 

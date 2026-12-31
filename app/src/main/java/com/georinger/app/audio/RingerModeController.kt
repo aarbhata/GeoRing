@@ -20,6 +20,19 @@ class RingerModeController(context: Context) {
 
     fun hasDndPermission(): Boolean = notificationManager.isNotificationPolicyAccessGranted
 
+    @Suppress("DEPRECATION")
+    fun hasVibrationMotor(): Boolean {
+        return runCatching {
+            val vibrator: Vibrator? = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                val vm = appContext.getSystemService(Context.VIBRATOR_MANAGER_SERVICE) as? VibratorManager
+                vm?.defaultVibrator
+            } else {
+                appContext.getSystemService(Context.VIBRATOR_SERVICE) as? Vibrator
+            }
+            vibrator?.hasVibrator() == true
+        }.getOrDefault(false)
+    }
+
     fun getCurrentMode(): TargetRingerMode {
         return when (audioManager.ringerMode) {
             AudioManager.RINGER_MODE_SILENT -> TargetRingerMode.SILENT
@@ -29,7 +42,12 @@ class RingerModeController(context: Context) {
     }
 
     fun applyMode(target: TargetRingerMode, vibrateOnSwitch: Boolean = true): Boolean {
-        val desiredAndroidMode = when (target) {
+        val effectiveTarget = if (target == TargetRingerMode.VIBRATE && !hasVibrationMotor()) {
+            TargetRingerMode.SILENT
+        } else {
+            target
+        }
+        val desiredAndroidMode = when (effectiveTarget) {
             TargetRingerMode.RING -> AudioManager.RINGER_MODE_NORMAL
             TargetRingerMode.VIBRATE -> AudioManager.RINGER_MODE_VIBRATE
             TargetRingerMode.SILENT -> AudioManager.RINGER_MODE_SILENT
@@ -49,7 +67,7 @@ class RingerModeController(context: Context) {
             // Verify the system ringer mode actually transitioned before buzzing
             val verifiedChanged = audioManager.ringerMode == desiredAndroidMode &&
                 desiredAndroidMode != currentAndroidMode
-            if (verifiedChanged && vibrateOnSwitch) {
+            if (verifiedChanged && vibrateOnSwitch && hasVibrationMotor()) {
                 playSwitchConfirmationHaptic(respectCooldown = true)
             }
             verifiedChanged

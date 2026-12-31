@@ -903,7 +903,7 @@ private fun buildGoogleMapsPickerHtml(
       filter: drop-shadow(0 3px 6px rgba(0,0,0,0.45));
     }
     .zoom-controls {
-      position: absolute; right: 12px; bottom: 26px;
+      position: absolute; right: 12px; bottom: 72px;
       display: flex; flex-direction: column; gap: 6px; z-index: 20;
     }
     .zoom-btn {
@@ -916,7 +916,7 @@ private fun buildGoogleMapsPickerHtml(
     }
     .zoom-btn:active { background: $accentHex; }
     #attribution {
-      position: absolute; left: 10px; bottom: 22px; z-index: 15;
+      position: absolute; left: 10px; bottom: 72px; z-index: 15;
       background: rgba(21, 22, 26, 0.78); color: #D1D5DB;
       padding: 3px 8px; border-radius: 8px; font-size: 11px;
       pointer-events: none;

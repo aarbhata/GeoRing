@@ -205,6 +205,7 @@ fun GeoRingerApp() {
     val store = remember { GeoRingerStore.getInstance(context) }
     val config by store.config.collectAsState()
     val ringerController = remember { RingerModeController(context) }
+    val hasVibrationMotor = remember { ringerController.hasVibrationMotor() }
     val geofenceManager = remember { GeofenceManager(context) }
 
     var currentScreen by rememberSaveable { mutableStateOf(GeoScreen.HOME) }
@@ -445,6 +446,7 @@ fun GeoRingerApp() {
         ZoneEditorSheet(
             initialZone = if (isNew) null else targetZone,
             hasFineLocation = hasFineLocation,
+            hasVibrationMotor = hasVibrationMotor,
             onDismiss = { closeZoneEditor() },
             onSave = { savedZone ->
                 val updated = if (isNew) {
@@ -714,6 +716,7 @@ fun GeoRingerApp() {
                 modifier = Modifier.padding(innerPadding),
                 config = config,
                 currentPhoneMode = currentPhoneMode,
+                hasVibrationMotor = hasVibrationMotor,
                 isDeviceLocationOn = isDeviceLocationOn,
                 onTurnOnLocation = { requestTurnOnDeviceLocation() },
                 availableUpdate = availableUpdate,
@@ -984,10 +987,61 @@ private fun UpdateAvailableBanner(
 }
 
 @Composable
+private fun NoVibrationMotorCard() {
+    Surface(
+        shape = RoundedCornerShape(20.dp),
+        color = Color(0xFF1F1A10),
+        border = BorderStroke(1.dp, Color(0xFFF59E0B).copy(alpha = 0.5f)),
+        modifier = Modifier.fillMaxWidth()
+    ) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 14.dp, vertical = 12.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            Box(
+                modifier = Modifier
+                    .size(38.dp)
+                    .clip(CircleShape)
+                    .background(Color(0xFFF59E0B).copy(alpha = 0.18f)),
+                contentAlignment = Alignment.Center
+            ) {
+                Icon(
+                    imageVector = Icons.Rounded.Vibration,
+                    contentDescription = null,
+                    tint = Color(0xFFF59E0B),
+                    modifier = Modifier.size(20.dp)
+                )
+            }
+            Column(
+                modifier = Modifier.weight(1f),
+                verticalArrangement = Arrangement.spacedBy(2.dp)
+            ) {
+                Text(
+                    text = "Vibration Mode Not Available",
+                    style = MaterialTheme.typography.titleSmall,
+                    fontWeight = FontWeight.Bold,
+                    color = Color.White
+                )
+                Text(
+                    text = "This device has no vibration motor. Vibrate mode is disabled—GeoRing uses Silent and Ring modes instead.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = Color(0xFFFDE68A),
+                    lineHeight = 16.sp
+                )
+            }
+        }
+    }
+}
+
+@Composable
 private fun HomeScreenContent(
     modifier: Modifier,
     config: AppStateConfig,
     currentPhoneMode: TargetRingerMode,
+    hasVibrationMotor: Boolean,
     isDeviceLocationOn: Boolean,
     onTurnOnLocation: () -> Unit,
     availableUpdate: GitHubUpdateInfo?,
@@ -1033,6 +1087,10 @@ private fun HomeScreenContent(
                 onDownload = { onDownloadUpdate(availableUpdate) },
                 onDismiss = { onDismissUpdate(availableUpdate) }
             )
+        }
+
+        if (!hasVibrationMotor) {
+            NoVibrationMotorCard()
         }
 
         // HERO LIVE STATUS WIDGET — Liquid Glass + Nothing Dot-Matrix
